@@ -53,6 +53,17 @@ buttonAbove.addEventListener('click', () => {
   }
 });
 
+buttonBelow.addEventListener('click', () => {
+  const liSelected = document.querySelector('.selected');
+  if (liSelected.nextSibling !== null) {
+    const previous = liSelected.nextSibling.innerText;
+    liSelected.nextSibling.innerText = liSelected.innerText;
+    liSelected.innerText = previous;
+    liSelected.nextSibling.classList.add('selected');
+    liSelected.classList.remove('selected');
+  }
+});
+
 buttonRemoveFinalizados.addEventListener('click', () => {
   const li = document.querySelectorAll('.completed');
   li.forEach((i) => {
