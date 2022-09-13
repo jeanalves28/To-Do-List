@@ -6,6 +6,7 @@ const buttonRemoveFinalizados = document.querySelector('#remover-finalizados');
 const buttonSalvarLista = document.querySelector('#salvar-tarefas');
 const buttonAbove = document.querySelector('#mover-cima');
 const buttonBelow = document.querySelector('#mover-baixo');
+const buttonApagaSelecionado = document.querySelector('#remover-selecionado');
 
 function listSelected(e) {
   if (document.querySelector('.selected') !== null) {
@@ -40,6 +41,10 @@ buttonApagalists.addEventListener('click', () => {
   li.forEach((i) => {
     i.remove();
   });
+});
+
+buttonApagaSelecionado.addEventListener('click', () => {
+  document.querySelector('.selected').remove();
 });
 
 buttonAbove.addEventListener('click', () => {
