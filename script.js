@@ -4,6 +4,8 @@ const listOrdened = document.querySelector('#lista-tarefas');
 const buttonApagalists = document.querySelector('#apaga-tudo');
 const buttonRemoveFinalizados = document.querySelector('#remover-finalizados');
 const buttonSalvarLista = document.querySelector('#salvar-tarefas');
+const buttonAbove = document.querySelector('#mover-cima');
+const buttonBelow = document.querySelector('#mover-baixo');
 
 function listSelected(e) {
   if (document.querySelector('.selected') !== null) {
@@ -38,6 +40,17 @@ buttonApagalists.addEventListener('click', () => {
   li.forEach((i) => {
     i.remove();
   });
+});
+
+buttonAbove.addEventListener('click', () => {
+  const liSelected = document.querySelector('.selected');
+  if (liSelected.previousSibling !== null) {
+    const previous = liSelected.previousSibling.innerText;
+    liSelected.previousSibling.innerText = liSelected.innerText;
+    liSelected.innerText = previous;
+    liSelected.previousSibling.classList.add('selected');
+    liSelected.classList.remove('selected');
+  }
 });
 
 buttonRemoveFinalizados.addEventListener('click', () => {
