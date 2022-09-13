@@ -44,12 +44,14 @@ buttonApagalists.addEventListener('click', () => {
 });
 
 buttonApagaSelecionado.addEventListener('click', () => {
-  document.querySelector('.selected').remove();
+  if (document.querySelector('.selected') !== null) {
+    document.querySelector('.selected').remove();
+  }
 });
 
 buttonAbove.addEventListener('click', () => {
   const liSelected = document.querySelector('.selected');
-  if (liSelected.previousSibling !== null) {
+  if (liSelected !== null && liSelected.previousSibling !== null) {
     const previous = liSelected.previousSibling.innerText;
     liSelected.previousSibling.innerText = liSelected.innerText;
     liSelected.innerText = previous;
@@ -60,7 +62,7 @@ buttonAbove.addEventListener('click', () => {
 
 buttonBelow.addEventListener('click', () => {
   const liSelected = document.querySelector('.selected');
-  if (liSelected.nextSibling !== null) {
+  if (liSelected !== null && liSelected.nextSibling !== null) {
     const previous = liSelected.nextSibling.innerText;
     liSelected.nextSibling.innerText = liSelected.innerText;
     liSelected.innerText = previous;
