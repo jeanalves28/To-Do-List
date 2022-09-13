@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+}
+
+header {
+  margin: auto;
+  text-align: center;
+}
+
+header h1 {
+  margin: 20px auto;
+}
+
+main {
+  text-align: center;
+}
+
+#funcionamento {
+  margin: 8px auto;
+}
+
+#criar-tarefa {
+  margin: auto;
+  display: inline;
+}
+
+#apagando {
+  margin: 5px auto;
+}
+
+#apagando div {
+  margin: auto;
+}
+
+ol {
+  width: max-content;
+  margin: auto;
+}
+
+.selected {
+  background-color: gray;
+  border-radius: 2px;
+  padding: 0 3px;
+}
